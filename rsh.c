@@ -49,8 +49,21 @@ void* messageListener(void *arg) {
 	// following format
 	// Incoming message from [source]: [message]
 	// put an end of line at the end of the message
+	int client = open(uName, O_RDONLY);
+	struct message msg;
+	while (1) {
+		// TODO:
+		// read requests from serverFIFO
+		if (read(client,&msg,sizeof(struct message))!=sizeof(struct message)) {
+			continue;
+		}
 
-	// int client = open(uName, O_RDONLY);
+		// Incoming message from [source]: [message]
+		printf("Incoming message from %s: %s", msg.source, msg.msg);
+
+
+	}
+	
 
 
 
@@ -88,6 +101,9 @@ int main(int argc, char **argv) {
 
     // TODO:
     // create the message listener thread
+	pthread_t tid;
+	char listen_message[200];
+	pthread_create(&tid, NULL, messageListener, listen_message);
 
 
 
@@ -126,13 +142,24 @@ int main(int argc, char **argv) {
 		// printf("sendmsg: you have to specify target user\n");
 		// if no message is specified, you should print the followingA
  		// printf("sendmsg: you have to enter a message\n");
+		char user[20];
+		char message[200];
+		char* placeholder;
+		placeholder = strtok(NULL," ");
+		if (placeholder == NULL){
+			printf("sendmsg: you have to specify target user\n");
+			continue;
+		}
+		strcpy(user, placeholder);
 
-
-
-
-
-
-
+		placeholder = strtok(NULL,"");
+		if (placeholder == NULL){
+			printf("sendmsg: you have to enter a message\n");
+			continue;
+		}
+		strcpy(message,placeholder);
+		printf("%s \n", message);	
+		sendmsg(uName,user, message);
 
 
 
