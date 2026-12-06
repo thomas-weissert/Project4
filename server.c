@@ -19,18 +19,18 @@ void terminate(int sig) {
 }
 
 int main() {
-	printf("main started\n");
+	
 	int server;
 	int targetfifo;
 	int dummyfd;
 	struct message req;
 	signal(SIGPIPE,SIG_IGN);
 	signal(SIGINT,terminate);
-	printf("reached fifo init\n");
+
 	
 	server = open("serverFIFO",O_RDONLY);
 	dummyfd = open("serverFIFO",O_WRONLY);
-	printf("reached loop\n");
+
 	while (1) {
 		// TODO:
 		// read requests from serverFIFO

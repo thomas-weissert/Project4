@@ -59,7 +59,7 @@ void* messageListener(void *arg) {
 		}
 
 		// Incoming message from [source]: [message]
-		printf("Incoming message from %s: %s", msg.source, msg.msg);
+		printf("Incoming message from %s: %s\n", msg.source, msg.msg);
 
 
 	}
@@ -158,7 +158,6 @@ int main(int argc, char **argv) {
 			continue;
 		}
 		strcpy(message,placeholder);
-		printf("%s \n", message);	
 		sendmsg(uName,user, message);
 
 
