@@ -31,13 +31,14 @@ void sendmsg (char *user, char *target, char *msg) {
 	// Send a request to the server to send the message (msg) to the target user (target)
 	// by creating the message structure and writing it to server's FIFO
 
+	struct message sending_message;
+	strcpy(sending_message.source,user);
+	strcpy(sending_message.target,target);
+	strcpy(sending_message.msg,msg);
 
-
-
-
-
-
-
+	int server = open("serverFIFO", O_WRONLY);
+	write(server, &sending_message, sizeof(struct message));
+	close(server);//I dont know if this close is required/ helps at all
 }
 
 void* messageListener(void *arg) {
@@ -48,6 +49,8 @@ void* messageListener(void *arg) {
 	// following format
 	// Incoming message from [source]: [message]
 	// put an end of line at the end of the message
+
+	// int client = open(uName, O_RDONLY);
 
 
 
